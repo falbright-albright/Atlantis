@@ -11,6 +11,7 @@ class MenuScene(Scene):
         self.menu_option_start = self.game.font_heading_three.render("Start", True, "white")
         self.menu_option_options = self.game.font_heading_three.render("Options", True, "white")
         self.menu_option_quit = self.game.font_heading_three.render("Quit", True, "white")
+        self.version_number = self.game.font_scheherazade_reg.render(f"{self.game.version}", True, (200, 200, 200))
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
@@ -45,6 +46,7 @@ class MenuScene(Scene):
         screen.blit(self.menu_option_start, (self.game.screen_width / 2 - 32, self.game.screen_height / 3 + 120))
         screen.blit(self.menu_option_options, (self.game.screen_width / 2 - 52, self.game.screen_height / 3 + 155))
         screen.blit(self.menu_option_quit, (self.game.screen_width / 2 - 30, self.game.screen_height / 3 + 190))
+        screen.blit(self.version_number, (self.game.screen_width - 60, self.game.screen_height - 40))
 
         if (self.menu_cursor_pos == 0):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 42, self.game.screen_height / 3 + 155), 5)
@@ -52,3 +54,4 @@ class MenuScene(Scene):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 62, self.game.screen_height / 3 + 190), 5)
         elif (self.menu_cursor_pos == 2):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 42, self.game.screen_height / 3 + 225), 5)
+            

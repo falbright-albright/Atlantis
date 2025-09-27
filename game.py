@@ -6,9 +6,12 @@ from scenes.menu_scene import MenuScene
 from scenes.options_scene import OptionsScene
 from scenes.gameover_scene import GameOverScene
 
+VERSION = "0.1.0"
+
 class Game:
     def __init__(self):
         pygame.init()
+        self.version = VERSION
         self.screen_width = 1280
         self.screen_height = 720
         self.screen = pygame.display.set_mode((self.screen_width, self.screen_height))
@@ -91,6 +94,7 @@ class Game:
 
         self.screen.blit(mouse_pos_surface, (15, 650))
         self.screen.blit(framerate_surface, (15, 670))
+
 
     def run(self):
         while self.running:
