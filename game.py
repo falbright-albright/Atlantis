@@ -1,12 +1,13 @@
 # Example file showing a circle moving on screen
 import pygame
 import json
+from sounds.sounds import Sounds
 from scenes.game_scene import GameScene
 from scenes.menu_scene import MenuScene
 from scenes.options_scene import OptionsScene
 from scenes.gameover_scene import GameOverScene
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 class Game:
     def __init__(self):
@@ -26,13 +27,10 @@ class Game:
         self.font_regular_one = pygame.font.Font('resources/fonts/Scheherazade-Regular.ttf', 35)
 
         # Sounds
-        self.correct_word_sound = pygame.mixer.Sound('resources/sounds/correct_word.mp3')
-        self.incorrect_word_sound = pygame.mixer.Sound('resources/sounds/incorrect_word.mp3')
-        self.gameover_sound = pygame.mixer.Sound('resources/sounds/game_over_sound.mp3')
-        self.menu_selection_sound = pygame.mixer.Sound('resources/sounds/menu_selection_sound.mp3')
-        self.menu_selection_sound_2 = pygame.mixer.Sound('resources/sounds/menu_selection_sound_2.mp3')
-        self.menu_escape_sound = pygame.mixer.Sound('resources/sounds/menu_escape_sound.mp3')
-        
+        self.sounds = Sounds()
+
+        # Settings
+        self.background_color = (0, 0, 0)
 
         # Scenes
         self.scene = None
@@ -65,8 +63,12 @@ class Game:
             self.scene = self.menu_scene
         elif scene_name == "game":
             self.game_scene.reset()
+            # Disable key repeat for game scene
+            pygame.key.set_repeat()
             self.scene = self.game_scene
         elif scene_name == "options":
+            # Enable key repeat for options scene
+            pygame.key.set_repeat(300, 100)
             self.scene = self.options_scene
         elif scene_name == "gameover":
             self.scene = self.gameover_scene
@@ -83,7 +85,7 @@ class Game:
 
     def render(self):
         self.scene.render(self.screen)
-
+        
     def render_debug(self):
         # Get mouse position
         mouse_x, mouse_y = pygame.mouse.get_pos()
@@ -94,7 +96,6 @@ class Game:
 
         self.screen.blit(mouse_pos_surface, (15, 650))
         self.screen.blit(framerate_surface, (15, 670))
-
 
     def run(self):
         while self.running:

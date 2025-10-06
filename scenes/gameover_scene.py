@@ -19,12 +19,12 @@ class GameOverScene(Scene):
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_RETURN or event.key == pygame.K_ESCAPE:
-                self.game.menu_escape_sound.play()
+                self.game.sounds.se_menu_escape.play()
                 self.game.set_scene("menu")
     
     def render(self, screen):
         # fill the screen with a color to wipe away anything from last frame
-        screen.fill("black")
+        screen.fill(self.game.background_color)
 
         screen.blit(self.text_game_over, (self.game.screen_width / 2 - 150, self.game.screen_height / 8))
         screen.blit(self.text_correct_word, (self.game.screen_width / 2 - 200, self.game.screen_height / 8 + 100))

@@ -4,7 +4,7 @@ from scenes.scene import Scene
 class MenuScene(Scene):
     def __init__(self, game):
         super().__init__(game)
-        self.menu_cursor_pos = 0
+        self.menu_cursor_position = 0
         print(self.game.screen_width)
         print(self.game.screen_height)
         self.title_surface = self.game.font_title.render("Atlantis", True, "white")
@@ -16,31 +16,31 @@ class MenuScene(Scene):
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_DOWN:
-                self.game.menu_selection_sound.play()
-                self.menu_cursor_pos += 1
-                if self.menu_cursor_pos > 2:
-                    self.menu_cursor_pos = 0
+                self.game.sounds.se_menu_navigation.play()
+                self.menu_cursor_position += 1
+                if self.menu_cursor_position > 2:
+                    self.menu_cursor_position = 0
             elif event.key == pygame.K_UP:
-                self.game.menu_selection_sound.play()
-                self.menu_cursor_pos -= 1
-                if self.menu_cursor_pos < 0:
-                    self.menu_cursor_pos = 2
+                self.game.sounds.se_menu_navigation.play()
+                self.menu_cursor_position -= 1
+                if self.menu_cursor_position < 0:
+                    self.menu_cursor_position = 2
             elif event.key in [pygame.K_a, pygame.K_RETURN]:
-                self.game.menu_selection_sound_2.play()
-                if self.menu_cursor_pos == 0:
+                self.game.sounds.se_menu_selection.play()
+                if self.menu_cursor_position == 0:
                     print("Setting scene to GameScene")
                     self.game.set_scene("game")
-                elif self.menu_cursor_pos == 1:
+                elif self.menu_cursor_position == 1:
                     print("Setting scene to OptionsScene")
                     self.game.set_scene("options")
-                elif self.menu_cursor_pos == 2:
+                elif self.menu_cursor_position == 2:
                     self.game.running = False  # Quit
             elif event.key == pygame.K_ESCAPE:
                 self.game.running = False  # Quit
 
     def render(self, screen):
         # fill the screen with a color to wipe away anything from last frame
-        screen.fill("black")
+        screen.fill(self.game.background_color)
 
         screen.blit(self.title_surface, (self.game.screen_width / 2 - 108, self.game.screen_height / 3))
         screen.blit(self.menu_option_start, (self.game.screen_width / 2 - 32, self.game.screen_height / 3 + 120))
@@ -48,10 +48,10 @@ class MenuScene(Scene):
         screen.blit(self.menu_option_quit, (self.game.screen_width / 2 - 30, self.game.screen_height / 3 + 190))
         screen.blit(self.version_number, (self.game.screen_width - 60, self.game.screen_height - 40))
 
-        if (self.menu_cursor_pos == 0):
+        if (self.menu_cursor_position == 0):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 42, self.game.screen_height / 3 + 155), 5)
-        elif (self.menu_cursor_pos == 1):
+        elif (self.menu_cursor_position == 1):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 62, self.game.screen_height / 3 + 190), 5)
-        elif (self.menu_cursor_pos == 2):
+        elif (self.menu_cursor_position == 2):
             pygame.draw.circle(screen, "white", (self.game.screen_width / 2 - 42, self.game.screen_height / 3 + 225), 5)
             

@@ -6,7 +6,7 @@ from itertools import repeat
 from random import randint
 
 from scenes.scene import Scene
-from scenes.draggable_window import DraggableWindow
+from components.draggable_window import DraggableWindow
 from scenes.gameover_scene import GameOverScene
 
 class GameScene(Scene):
@@ -58,7 +58,7 @@ class GameScene(Scene):
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
-                self.game.menu_escape_sound.play()
+                self.game.sounds.se_menu_escape.play()
                 self.game.set_scene("menu")
             elif event.key in [pygame.K_a, pygame.K_b, pygame.K_c, pygame.K_d, pygame.K_e, pygame.K_f, pygame.K_g,
                                pygame.K_h, pygame.K_i, pygame.K_j, pygame.K_k, pygame.K_l, pygame.K_m, pygame.K_n,
@@ -84,22 +84,21 @@ class GameScene(Scene):
             # Remove a heart if guess is wrong
             if self.correct != True and self.hearts > 0:
                 # Play incorrect word sound
-                self.game.incorrect_word_sound.play()
+                self.game.sounds.se_incorrect_word.play()
                 self.hearts -= 1
                 self.offset = self.shake()
                 print(f"Wrong guess! Hearts remaining: {self.hearts}")
             # Change to game over scene if no hearts remain
             if self.hearts == 0:
-                self.game.gameover_sound.play()
+                self.game.sounds.se_gameover.play()
                 print("Game Over! You've run out of hearts.")
                 self.game.gameover_scene.setWordAndMeanings(self.word, self.meanings)
                 self.game.set_scene("gameover") # Return to menu or handle game over
 
         if self.word == self.guess and self.correct == False:
+            self.game.sounds.se_correct_word.play()
             self.guess += " -> correct!"
             self.correct = True
-            # Play correct word sound
-            self.game.correct_word_sound.play()
         elif self.correct == True:
             self.correct = False
             self.word = ""
@@ -135,7 +134,7 @@ class GameScene(Scene):
 
     def render(self, screen):
         # fill the screen with a color to wipe away anything from last frame
-        screen.fill("black")
+        screen.fill(self.game.background_color)
 
         # Draw hearts (simple red circles for now)
         heart_radius = 10
