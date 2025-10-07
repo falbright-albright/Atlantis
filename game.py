@@ -4,10 +4,11 @@ import json
 from sounds.sounds import Sounds
 from scenes.game_scene import GameScene
 from scenes.menu_scene import MenuScene
+from scenes.login_scene import LoginScene
 from scenes.options_scene import OptionsScene
 from scenes.gameover_scene import GameOverScene
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 class Game:
     def __init__(self):
@@ -35,6 +36,7 @@ class Game:
         # Scenes
         self.scene = None
         self.menu_scene = MenuScene(self)
+        self.login_scene = LoginScene(self)
         self.options_scene = OptionsScene(self)
         self.game_scene = GameScene(self)
         self.gameover_scene = GameOverScene(self)
@@ -61,6 +63,8 @@ class Game:
     def set_scene(self, scene_name):
         if scene_name == "menu":
             self.scene = self.menu_scene
+        elif scene_name == "login":
+            self.scene = self.login_scene
         elif scene_name == "game":
             self.game_scene.reset()
             # Disable key repeat for game scene

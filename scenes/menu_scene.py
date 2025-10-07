@@ -34,7 +34,7 @@ class MenuScene(Scene):
                 elif self.menu_cursor_position == 1:
                     print("Multiplayer selected - feature not implemented yet")
                     # Placeholder for future multiplayer functionality
-                    # self.game.set_scene("multiplayer")
+                    self.game.set_scene("login")
                 elif self.menu_cursor_position == 2:
                     print("Setting scene to OptionsScene")
                     self.game.set_scene("options")
