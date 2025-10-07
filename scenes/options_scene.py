@@ -45,29 +45,29 @@ class OptionsScene(Scene):
 
 
 
-    def save_settings(self):
+    def save_all_settings(self):
         # Save the selected background color and volume settings
-        self.save_bg_color()
-        self.save_se_volume()
-        self.save_bgm_volume()
-        self.save_voice_volume()
+        self.save_bg_color_setting()
+        self.save_se_volume_setting()
+        self.save_bgm_volume_setting()
+        self.save_voice_volume_setting()
 
-    def save_bg_color(self):
+    def save_bg_color_setting(self):
         self.game.background_color = self.selected_bg_color
 
-    def save_se_volume(self):
+    def save_se_volume_setting(self):
         self.game.sounds.set_se_volume(self.se_slider.get_value() / 100)
 
-    def save_bgm_volume(self):
+    def save_bgm_volume_setting(self):
         self.game.sounds.set_bgm_volume(self.bgm_slider.get_value() / 100)
 
-    def save_voice_volume(self):
+    def save_voice_volume_setting(self):
         self.game.sounds.set_voice_volume(self.voice_slider.get_value() / 100)
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
-                self.save_settings()
+                self.save_all_settings()
                 self.game.sounds.se_menu_escape.play()
                 self.game.set_scene("menu")
             elif event.key == pygame.K_UP:
@@ -78,7 +78,7 @@ class OptionsScene(Scene):
                 self.menu_cursor_position = (self.menu_cursor_position + 1) % self.number_of_options
             elif event.key == pygame.K_a:
                 if self.menu_cursor_position == 4:
-                    self.save_settings()
+                    self.save_all_settings()
                     self.menu_cursor_position = 0
                     self.game.sounds.se_menu_selection.play()
                     self.game.set_scene("menu")
@@ -91,26 +91,26 @@ class OptionsScene(Scene):
                     
                     if self.bg_colour_selector.selected_colour:
                         self.selected_bg_color = self.bg_colour_selector.selected_colour
-                        self.save_bg_color()
+                        self.save_bg_color_setting()
 
                 elif self.menu_cursor_position == 1:
                     if event.key == pygame.K_LEFT:
                         self.se_slider.decrease()
                     else:
                         self.se_slider.increase()
-                    self.save_se_volume()
+                    self.save_se_volume_setting()
                 elif self.menu_cursor_position == 2:
                     if event.key == pygame.K_LEFT:
                         self.bgm_slider.decrease()
                     else:
                         self.bgm_slider.increase()
-                    self.save_bgm_volume()
+                    self.save_bgm_volume_setting()
                 elif self.menu_cursor_position == 3:
                     if event.key == pygame.K_LEFT:
                         self.voice_slider.decrease()
                     else:
                         self.voice_slider.increase()
-                    self.save_voice_volume()
+                    self.save_voice_volume_setting()
 
         self.bg_colour_selector.handle_event(event)
         self.se_slider.handle_event(event)
@@ -138,12 +138,7 @@ class OptionsScene(Scene):
         else:        
             pygame.draw.circle(screen, "white", (self.game.screen_height / 2 - 10, 
                                              self.game.screen_width / 8 + 200 + 35 + 55*(self.menu_cursor_position-1)), 5)
-
         self.bg_colour_selector.render(screen)
-
-        #self.bg_color_selector.render(screen)
-        #pygame.draw.rect(screen, self.selected_bg_color, (850, self.game.screen_width / 8 + 85, 100, 50))
-
         self.se_slider.render(screen)
         self.bgm_slider.render(screen)
         self.voice_slider.render(screen)

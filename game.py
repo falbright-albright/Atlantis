@@ -68,6 +68,7 @@ class Game:
             self.scene = self.game_scene
         elif scene_name == "options":
             # Enable key repeat for options scene
+            # (Used by the slider for sound volume adjustment)
             pygame.key.set_repeat(300, 100)
             self.scene = self.options_scene
         elif scene_name == "gameover":
