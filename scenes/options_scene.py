@@ -35,15 +35,13 @@ class OptionsScene(Scene):
         self.selected_bg_color_index = 0
         
         # Background Colour Selector
-        self.bg_colour_selector = ColourSelector(self.game, 520, self.game.screen_width / 8 + 110, 300, 100, 
+        self.bg_colour_selector = ColourSelector(self, 520, self.game.screen_width / 8 + 110, 300, 100, 
                                                  self.bg_colors, self.game.background_color)
 
         # Sliders
         self.se_slider = Slider(520, self.game.screen_width / 8 + 255, 300, 10, 0, 100, int(self.game.sounds.se_volume) * 100, self)
         self.bgm_slider = Slider(520, self.game.screen_width / 8 + 310, 300, 10, 0, 100, int(self.game.sounds.bgm_volume) * 100, self)
         self.voice_slider = Slider(520, self.game.screen_width / 8 + 365, 300, 10, 0, 100, int(self.game.sounds.voice_volume) * 100, self)
-
-
 
     def save_all_settings(self):
         # Save the selected background color and volume settings

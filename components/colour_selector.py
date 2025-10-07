@@ -1,9 +1,8 @@
 import pygame
-from scenes.scene import Scene
 
-class ColourSelector(Scene):
-    def __init__(self, game, x, y, width, height, colours, initial_color):
-        super().__init__(game)
+class ColourSelector:
+    def __init__(self, scene, x, y, width, height, colours, initial_color):
+        self.scene = scene
         self.rect = pygame.Rect(x, y, width, height)
         self.colours = colours
         self.selected_colour = initial_color if initial_color in colours else None
@@ -39,7 +38,7 @@ class ColourSelector(Scene):
                 for box_rect, colour in self.boxes:
                     if box_rect.collidepoint(event.pos):
                         self.selected_colour = colour
-                        self.game.sounds.se_menu_selection.play()
+                        self.scene.game.sounds.se_menu_selection.play()
 
     def render(self, screen):
         # Draw the colour boxes
