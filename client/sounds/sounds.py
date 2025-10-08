@@ -9,12 +9,12 @@ class Sounds:
         self.voice_volume = 1.0
 
         # Sound Effects
-        self.se_correct_word = pygame.mixer.Sound('resources/sounds/correct_word.mp3')
-        self.se_incorrect_word = pygame.mixer.Sound('resources/sounds/incorrect_word.mp3')
-        self.se_gameover = pygame.mixer.Sound('resources/sounds/game_over_sound.mp3')
-        self.se_menu_selection = pygame.mixer.Sound('resources/sounds/menu_selection_sound.mp3')
-        self.se_menu_navigation = pygame.mixer.Sound('resources/sounds/menu_navigation_sound.mp3')
-        self.se_menu_escape = pygame.mixer.Sound('resources/sounds/menu_escape_sound.mp3')
+        self.se_correct_word = pygame.mixer.Sound('client/resources/sounds/correct_word.mp3')
+        self.se_incorrect_word = pygame.mixer.Sound('client/resources/sounds/incorrect_word.mp3')
+        self.se_gameover = pygame.mixer.Sound('client/resources/sounds/game_over_sound.mp3')
+        self.se_menu_selection = pygame.mixer.Sound('client/resources/sounds/menu_selection_sound.mp3')
+        self.se_menu_navigation = pygame.mixer.Sound('client/resources/sounds/menu_navigation_sound.mp3')
+        self.se_menu_escape = pygame.mixer.Sound('client/resources/sounds/menu_escape_sound.mp3')
 
     def set_se_volume(self, volume):
         self.se_volume = max(0.0, min(1.0, volume))

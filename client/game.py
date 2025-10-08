@@ -21,11 +21,11 @@ class Game:
         self.running = True
 
         # Fonts
-        self.font_scheherazade_reg = pygame.font.Font('resources/fonts/Scheherazade-Regular.ttf', 30)
-        self.font_scheherazade_bold = pygame.font.Font('resources/fonts/Scheherazade-Bold.ttf', 30)
-        self.font_title = pygame.font.Font('resources/fonts/Scheherazade-Regular.ttf', 90)
-        self.font_heading_three = pygame.font.Font('resources/fonts/Scheherazade-Regular.ttf', 45)
-        self.font_regular_one = pygame.font.Font('resources/fonts/Scheherazade-Regular.ttf', 35)
+        self.font_scheherazade_reg = pygame.font.Font('client/resources/fonts/Scheherazade-Regular.ttf', 30)
+        self.font_scheherazade_bold = pygame.font.Font('client/resources/fonts/Scheherazade-Bold.ttf', 30)
+        self.font_title = pygame.font.Font('client/resources/fonts/Scheherazade-Regular.ttf', 90)
+        self.font_heading_three = pygame.font.Font('client/resources/fonts/Scheherazade-Regular.ttf', 45)
+        self.font_regular_one = pygame.font.Font('client/resources/fonts/Scheherazade-Regular.ttf', 35)
 
         # Sounds
         self.sounds = Sounds()
@@ -48,7 +48,7 @@ class Game:
 
     def init_dictionary(self):
         # Load Word Dictionary
-        with open("resources/words/words.json", encoding="utf8") as file:
+        with open("client/resources/words/words.json", encoding="utf8") as file:
             json_file = json.load(file)
             for i in range(len(json_file)):
                 self.dictionary[json_file[i]['value']['word']] = {
