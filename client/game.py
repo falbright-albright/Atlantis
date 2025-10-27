@@ -1,6 +1,6 @@
-# Example file showing a circle moving on screen
 import pygame
 import json
+import csv
 from sounds.sounds import Sounds
 from scenes.game_scene import GameScene
 from scenes.menu_scene import MenuScene
@@ -45,20 +45,47 @@ class Game:
         # Dictionary
         self.dictionary = {}
         self.init_dictionary()
+        
+        # Check dictionary (temporary)
+        no_meanings = 0
+        for word in list(self.dictionary.keys()):
+            if len(self.dictionary[word]['meanings']) == 0:
+                print(word)
+                no_meanings += 1
+        print(f"Total words with no meanings: {no_meanings}")
 
     def init_dictionary(self):
         # Load Word Dictionary
         with open("client/resources/words/words.json", encoding="utf8") as file:
             json_file = json.load(file)
             for i in range(len(json_file)):
-                self.dictionary[json_file[i]['value']['word']] = {
+                self.dictionary[json_file[i]['value']['word'].lower()] = {
                     'id': i,
                     'type': json_file[i]['value']['type'],
                     'level': json_file[i]['value']['level'],
                     'origin': '',
-                    'meanings': '',
+                    'meanings': [],
                     'completed': False }
 
+        with open("client/resources/words/dictionary.csv", encoding="utf8") as file:
+            csv_file = csv.reader(file)
+            for row in csv_file:
+                word = row[0].lower()
+                if word in self.dictionary:
+                    position = row[1]
+                    meaning = row[2]
+                    self.dictionary[word]['meanings'].append([position, meaning])
+                    # print(word, position, meaning)
+                    
+        with open("client/resources/words/missing_words_dictionary.csv", encoding="utf8") as file:
+            csv_file = csv.reader(file)
+            for row in csv_file:
+                word = row[0].lower()
+                position = row[1]
+                meaning = row[2]
+                if word in self.dictionary:
+                    self.dictionary[word]['meanings'].append([position, meaning])
+                    # print(word, origin, meaning)
 
     def set_scene(self, scene_name):
         if scene_name == "menu":

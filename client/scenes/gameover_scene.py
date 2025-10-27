@@ -11,9 +11,9 @@ class GameOverScene(Scene):
 
         self.text_game_over = self.game.font_title.render("Game Over", True, 'red')
 
-    def setWordAndMeanings(self, word, meanings):
+    def setWordAndMeanings(self, word, meanings_list):
         self.word = word
-        self.meanings = meanings
+        self.meanings = meanings_list[:3] # Include a maximum of 3 meanings
         self.text_correct_word = self.game.font_heading_three.render(f"The correct word was: {self.word}", True, 'white')
 
     def handle_event(self, event):
@@ -31,12 +31,13 @@ class GameOverScene(Scene):
 
         # Display word meanings
         text = []
-        for part_of_speech in self.meanings:
-            text.append(f"({part_of_speech['partOfSpeech']})")
+        for row in self.meanings:
+            # row[0] is part of speech
+            # row[1] is meaning
+            text.append(f"({row[0]})" if row[0] != "" else "")
 
-            for definition in part_of_speech['definitions'][0:2]:
-                for i in range(0, len(definition['definition']), 100)[0:3]:
-                    text.append(f" {definition['definition'][0+i:100+i]}")
+            for i in range(0, len(row[1]), 100):
+                text.append(f" {row[1][0+i:100+i]}")
 
         self.text_word_meanings = []
         for i in range(len(text)):

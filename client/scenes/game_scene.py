@@ -107,23 +107,31 @@ class GameScene(Scene):
 
     def get_word_definitions(self):
         self.word = random.choice([key for key, value in self.game.dictionary.items() if not value['completed']])
-        response = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{self.word}")
-        try:
-            # self.game.dictionary[self.word]['origin'] = response.json()[0]['origin']
-            self.game.dictionary[self.word]['meanings'] = response.json()[0]['meanings']
-        except Exception as e:
-            print(e)
+        # response = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{self.word}")
+        # try:
+        #     # self.game.dictionary[self.word]['origin'] = response.json()[0]['origin']
+        #     self.game.dictionary[self.word]['meanings'] = response.json()[0]['meanings']
+        # except Exception as e:
+        #     print(e)
 
         self.origin = self.game.dictionary[self.word]['origin']
-        self.meanings = self.game.dictionary[self.word]['meanings']
+        meanings_list = self.game.dictionary[self.word]['meanings']
+        
+        # Take all meanings if less than 3 available, otherwise sample 3
+        num_meanings = min(3, len(meanings_list))
+        if num_meanings == 0:
+            print(f"Warning: No meanings found for word '{self.word}'")
+            self.meanings = [("", "No definition available")]
+        else:
+            self.meanings = random.sample(meanings_list, num_meanings)
 
-        print(f"JSON Response: {response.json()}")
-        print(f"word: {self.word}")
-        print(f"origin: {self.origin}")
-        print(f"meanings: {self.meanings}")
+        print(self.word)
+        print(self.origin)
+        print(self.meanings)
 
         if not self.meanings:
-            self.get_word_definitions()
+            # self.get_word_definitions()
+            print("Could not find meanings for:", self.word)
 
     def update_hint_words(self):
         self.hint_words = random.sample(list(item[0] for item in self.game.dictionary.items()), 19)
@@ -152,12 +160,14 @@ class GameScene(Scene):
 
             # Draw word meanings
             text = []
-            for part_of_speech in self.meanings:
-                text.append(f"({part_of_speech['partOfSpeech']})")
+            for row in self.meanings:
+                # row[0] = part of speech
+                # row[1] = definition
+                text.append(f"({row[0]})" if row[0] != "" else "")
 
-                for definition in part_of_speech['definitions'][0:2]:
-                    for i in range(0, len(definition['definition']), 100)[0:3]:
-                        text.append(f" {definition['definition'][0+i:100+i]}")
+                for i in range(0, len(row[1]), 100):
+                    # add in groups of maximum 100 characters
+                    text.append(f" {row[1][0+i:100+i]}")
 
             self.text_word_meanings = []
             for i in range(len(text)):
